@@ -26,8 +26,11 @@ use n2n\spec\valobj\err\IllegalValueException;
 interface FloatValueObject extends ScalarValueObject {
 
 	/**
-	 * @param float $value
-	 * @throws IllegalValueException if passed value is invalid.
+	 * All values which do not exactly meet the constraints must be rejected. Lenient modes where values are adjusted
+	 * are not supposed to be implemented. Instead use static create methods like
+	 * `static function from(<sometype> $someValue , bool $lenient = false)`
+	 *
+	 * @throws IllegalValueException if passed value is rejected.
 	 */
 	function __construct(float $value);
 
